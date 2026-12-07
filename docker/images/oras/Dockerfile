@@ -1,7 +1,7 @@
 # renovate: datasource=github-releases depName=oras-project/oras extractVersion=^v(?<version>.+)$
 ARG VERSION=1.3.4
 
-FROM alpine:3.24 AS download
+FROM alpine:3.25 AS download
 
 ARG VERSION
 ARG TARGETOS
@@ -15,7 +15,7 @@ RUN apk add --no-cache curl tar \
     && tar -xzf /tmp/oras.tar.gz -C /tmp/oras
 
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add --no-cache ca-certificates
 
